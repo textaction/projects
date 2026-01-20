@@ -1,0 +1,33 @@
+<tr>
+    <td colspan="3" align="center" bgcolor="#ffaa00"> <h2><br />
+            <a href="#" style="text-decoration:none; color:black;" onclick="
+                
+                // 1. 보낼 메시지 내용 수정
+                var message = '[도서관 건립 요청] 우리 동네에 아이들을 위한 도서관이 필요합니다. 꼭 예산을 편성해 주세요!';
+                
+                // 2. 받을 사람 전화번호 목록 수정 (쉼표로 구분, 띄어쓰기 없이)
+                var phoneNumbers = '01012345678,01098765432';
+
+                // --- 아래는 건드리지 마세요 (기능 로직) ---
+                var userAgent = navigator.userAgent.toLowerCase(); 
+                var isAndroid = userAgent.indexOf('android') > -1;
+                var url = '';
+
+                if(isAndroid) {
+                    // 안드로이드 방식: sms:?body=메시지 (수신자는 앱에서 선택하거나 일부 기기만 지원)
+                    // 안드로이드는 다중 수신자 처리가 기기마다 달라 sms:번호1,번호2?body=... 형태로 시도합니다.
+                    url = 'sms:' + phoneNumbers + '?body=' + encodeURIComponent(message);
+                } else {
+                    // 아이폰 방식: sms:/open?addresses=번호1,번호2&body=메시지
+                    url = 'sms:/open?addresses=' + phoneNumbers + '&body=' + encodeURIComponent(message);
+                }
+                
+                location.href = url;
+                return false;
+            ">
+            도서관 건립 요청 문자 보내기 (클릭)
+            </a>
+            <br />&nbsp;
+        </h2>
+    </td>
+</tr>
